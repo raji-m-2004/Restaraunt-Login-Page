@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Delicious Bites - Home</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fffaf2;
+      color: #333;
+    }
+
+    .hero {
+      background-image: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092');
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      color: white;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+    }
+
+    .hero a {
+      text-decoration: none;
+      background: #ff6347;
+      padding: 12px 25px;
+      border-radius: 5px;
+      color: white;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .hero a:hover {
+      background: #e5533d;
+    }
+
+    nav {
+      background: #333;
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+    }
+
+    .menu-items {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .menu-item {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .menu-item h4 {
+      margin: 15px 0 5px;
+      color: #ff6347;
+    }
+
+    .menu-item p {
+      font-size: 0.9rem;
+      padding: 0 10px 15px;
+      color: #555;
+    }
+	
+	.rating-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  background-color: #ffe4b5;
+  color: #333;
+  font-weight: bold;
+  font-size: 0.85rem;
+  border-radius: 20px;
+  margin-top: 10px;
+}
+	
+	
+	nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 40px;
+  background: #333;
+}
+
+.cart a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+.cart a:hover {
+  text-decoration: underline;
+}
+
+
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 30px 10px;
+    }
+
+    @media (max-width: 1024px) {
+      .menu-items {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-items {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .menu-items {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+
+  	
+  	.quantity-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.qty-btn {
+  background-color: #ddd;
+  border: none;
+  font-size: 1.2rem;
+  padding: 5px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.qty-btn:hover {
+  background-color: #ccc;
+}
+
+.qty-value {
+  font-weight: bold;
+  font-size: 1rem;
+  width: 20px;
+  text-align: center;
+}
+  	
+      
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <h1>Welcome to Delicious Bites</h1>
+    <p>Fresh, Flavorful & Fast Food Delivered to Your Doorstep</p>
+    <a href="#menu">Explore Our Menu</a>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    
+    
+
+   	
+   	<div class="cart">
+  <a href="javascript:void(0);" onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</a>
+</div>
+   	
+	
+  </nav>
+
+  <section id="menu">
+    <h2>Our Special Menu</h2>
+    <div class="menu-items">
+      <!-- 12 Menu Cards -->
+      <div class="menu-item">
+      	
+      	
+ 		 <img src="https://t3.ftcdn.net/jpg/00/27/57/96/360_F_27579652_tM7V4fZBBw8RLmZo0Bi8WhtO2EosTRFD.jpg" alt="Pizza">
+  			<h4>Margherita Pizza</h4>
+ 			 <span class="rating-chip">4.5 ★</span>
+ 			 <div class="quantity-controls">
+  <button class="qty-btn" onclick="decrement(this)">➖</button>
+  <span class="qty-value">0</span>
+  <button class="qty-btn" onclick="increment(this)">➕</button>
+	<button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+
+
+ 			 
+  			<p>Classic cheese pizza with fresh basil & tomatoes.</p>
+		</div>
+      <div class="menu-item">
+        <img src="https://media.istockphoto.com/id/172449461/photo/chicken-burger.jpg?s=612x612&w=0&k=20&c=hxb7Yr7ZtGbfJGeHWMMBFl-VdiDoZdKd7TeZHj3wFEs=" alt="Burger">
+        <h4>Chicken Burger</h4>
+        <span class="rating-chip">4.8 ★</span>
+        <div class="quantity-controls">
+  <button class="qty-btn" onclick="decrement(this)">➖</button>
+  <span class="qty-value">0</span>
+  <button class="qty-btn" onclick="increment(this)">➕</button>
+	<button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+        <p>Juicy grilled chicken with lettuce and house sauce.</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://www.foodnetwork.com/content/dam/images/food/fullset/2017/1/9/6/FNK_Spring-Vegetable-Alfredo_s4x3.jpg" alt="Pasta">
+        <h4>Pasta Alfredo</h4>
+        <span class="rating-chip">4.2 ★</span>
+        <div class="quantity-controls">
+  <button class="qty-btn" onclick="decrement(this)">➖</button>
+  <span class="qty-value">0</span>
+  <button class="qty-btn" onclick="increment(this)">➕</button>
+	<button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+        <p>Creamy white sauce pasta with herbs and parmesan.</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://t4.ftcdn.net/jpg/03/67/72/79/360_F_367727961_q7z5IXobgSnTdUVZiqxSx64aH4RaRsc7.jpg" alt="Fries">
+        <h4>Cheesy Fries</h4>
+        <span class="rating-chip">4.0 ★</span>
+        <div class="quantity-controls">
+  <button class="qty-btn" onclick="decrement(this)">➖</button>
+  <span class="qty-value">0</span>
+  <button class="qty-btn" onclick="increment(this)">➕</button>
+	<button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+        <p>Crispy fries loaded with cheddar and jalapeños.</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://cuisinewithme.com/wp-content/uploads/2022/06/Greek-salad-1-scaled.jpg" alt="Salad">
+        <h4>Greek Salad</h4>
+        <span class="rating-chip">5.0 ★</span>
+        <div class="quantity-controls">
+  <button class="qty-btn" onclick="decrement(this)">➖</button>
+  <span class="qty-value">0</span>
+  <button class="qty-btn" onclick="increment(this)">➕</button>
+	<button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+        <p>Mixed greens, feta cheese, olives and vinaigrette.</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://media.istockphoto.com/id/888366454/photo/chicken-wrap.jpg?s=170667a&w=is&k=20&c=o9NrmUkQA26E8IdPwZShEy4KwGU_RzjqHaNiymPuOQc=" alt="Wrap">
+        <h4>Veggie Wrap</h4>
+        <span class="rating-chip">3.9 ★</span>
+        <div class="quantity-controls">
+  <button class="qty-btn" onclick="decrement(this)">➖</button>
+  <span class="qty-value">0</span>
+  <button class="qty-btn" onclick="increment(this)">➕</button>
+	<button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+        <p>Grilled veggies rolled in a warm tortilla with hummus.</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRUcdg-SDZuvBCqr3_DLRJd5mLLv3xWnroBDg&s" alt="Dessert">
+        <h4>Chocolate Cake</h4>
+        <span class="rating-chip">5.0 ★</span>
+        <div class="quantity-controls">
+  <button class="qty-btn" onclick="decrement(this)">➖</button>
+  <span class="qty-value">0</span>
+  <button class="qty-btn" onclick="increment(this)">➕</button>
+	<button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+        <p>Rich chocolate lava cake with molten center.</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://static.vecteezy.com/system/resources/thumbnails/055/294/216/small/vanilla-ice-cream-bowl-with-mint-and-chocolate-shavings-for-desserts-photo.jpg" alt="Ice Cream">
+        <h4>Vanilla Ice Cream</h4>
+        <span class="rating-chip">4.9 ★</span>
+        <div class="quantity-controls">
+  <button class="qty-btn" onclick="decrement(this)">➖</button>
+  <span class="qty-value">0</span>
+  <button class="qty-btn" onclick="increment(this)">➕</button>
+	<button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+        <p>Classic vanilla bean ice cream served chilled.</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://www.kikkoman.eu/fileadmin/_processed_/0/f/csm_1025-recipe-page-Spicy-tuna-and-salmon-rolls_desktop_43b394c33d.jpg" alt="Sushi">
+        <h4>Salmon Sushi</h4>
+        <span class="rating-chip">4.5 ★</span>
+        <div class="quantity-controls">
+  <button class="qty-btn" onclick="decrement(this)">➖</button>
+  <span class="qty-value">0</span>
+  <button class="qty-btn" onclick="increment(this)">➕</button>
+	<button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+        <p>Fresh salmon with rice rolls and wasabi.</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://www.onceuponachef.com/images/2023/08/Beef-Tacos.jpg" alt="Taco">
+        <h4>Beef Tacos</h4>
+        <span class="rating-chip">4.3 ★</span>
+        <div class="quantity-controls">
+  <button class="qty-btn" onclick="decrement(this)">➖</button>
+  <span class="qty-value">0</span>
+  <button class="qty-btn" onclick="increment(this)">➕</button>
+	<button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+        <p>Spicy beef with cheese and salsa in crispy shells.</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://i.ytimg.com/vi/XiQqBTQO7ow/maxresdefault.jpg" alt="Noodles">
+        <h4>Spicy Ramen</h4>
+        <span class="rating-chip">4.7 ★</span>
+        <div class="quantity-controls">
+  <button class="qty-btn" onclick="decrement(this)">➖</button>
+  <span class="qty-value">0</span>
+  <button class="qty-btn" onclick="increment(this)">➕</button>
+	<button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+        <p>Hot ramen bowl with egg, pork, and chili oil.</p>
+      </div>
+      <div class="menu-item">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRErdreJb1hhwKnPH4fM4rS5uuM7BvJOOmhUw&s" alt="Smoothie">
+        <h4>Fruit Smoothie</h4>
+        <span class="rating-chip">4.0 ★</span>
+        <div class="quantity-controls">
+  <button class="qty-btn" onclick="decrement(this)">➖</button>
+  <span class="qty-value">0</span>
+  <button class="qty-btn" onclick="increment(this)">➕</button>
+	<button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+
+</div>
+        <p>Blend of seasonal fruits with honey and yogurt.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>We’re passionate about food that’s fast, fresh, and fantastic. Our chefs craft each meal with care to ensure taste and quality you’ll crave again and again.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: contact@deliciousbites.com | Phone: +1 234 567 890</p>
+    <p>Location: 123 Flavor Street, Foodie City</p>
+  </section>
+
+	<footer>
+    <p>&copy; 2025 Delicious Bites. All rights reserved.</p>
+  </footer>
+  
+  
+  
+  <div id="cart-popup" style="display: none;">
+  <div id="cart-content">
+    <h3>Your Cart</h3>
+    <ul id="cart-items"></ul>
+    <button onclick="closeCart()">Close</button>
+  </div>
+</div>
+  
+  
+
+
+<script>
+  let totalCartItems = 0;
+  const cart = {};
+
+  function increment(btn) {
+    const valueSpan = btn.parentElement.querySelector('.qty-value');
+    let count = parseInt(valueSpan.textContent);
+    valueSpan.textContent = count + 1;
+  }
+
+  function decrement(btn) {
+    const valueSpan = btn.parentElement.querySelector('.qty-value');
+    let count = parseInt(valueSpan.textContent);
+    if (count > 0) {
+      valueSpan.textContent = count - 1;
+    }
+  }
+
+  function addToCart(btn) {
+	  const container = btn.closest('.menu-item');
+	  const itemName = container.querySelector('h4').textContent;
+	  const qtySpan = container.querySelector('.qty-value');
+	  const quantity = parseInt(qtySpan.textContent);
+
+	  if (quantity > 0) {
+	    if (cart[itemName]) {
+	      cart[itemName] += quantity;
+	    } else {
+	      cart[itemName] = quantity;
+	    }
+
+	    totalCartItems += quantity;
+	    document.getElementById('cart-count').textContent = totalCartItems;
+	    qtySpan.textContent = '0';
+	    alert(`${quantity} ${itemName} added to cart!`);
+
+	    // Send item to backend
+	    fetch('add-to-cart', {
+	      method: 'POST',
+	      headers: {
+	        'Content-Type': 'application/json'
+	      },
+	      body: JSON.stringify({ itemName, quantity })
+	    }).then(response => {
+	      if (!response.ok) throw new Error('Failed to save cart item');
+	      return response.text();
+	    }).then(data => console.log(data))
+	      .catch(err => console.error(err));
+	  } else {
+	    alert('Please select at least 1 item to add.');
+	  }
+	}
+
+  function toggleCart() {
+    const popup = document.getElementById('cart-popup');
+    const list = document.getElementById('cart-items');
+    list.innerHTML = '';
+
+    if (Object.keys(cart).length === 0) {
+      list.innerHTML = '<li>Your cart is empty.</li>';
+    } else {
+      for (const item in cart) {
+        const li = document.createElement('li');
+        li.textContent = `${item} × ${cart[item]}`;
+        list.appendChild(li);
+      }
+    }
+
+    popup.style.display = 'block';
+  }
+
+  function closeCart() {
+    document.getElementById('cart-popup').style.display = 'none';
+  }
+</script>
+
+
+  
+
+</body>
+</html>
